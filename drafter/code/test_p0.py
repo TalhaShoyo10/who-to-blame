@@ -19,14 +19,14 @@ import p0_jobs as J
 import p0_preflight as PF
 import p0_probe as PR
 
-SSD_CLONE = os.environ.get("SSD_CLONE", "D:/claude/ext/Secure-Speculative-Decoding")
+SSD_CLONE = os.environ.get("SSD_CLONE", "Secure-Speculative-Decoding")
 HAVE_CLONE = os.path.isdir(os.path.join(SSD_CLONE, "securesd"))
 ALL_CORE = J.CORE_DEFAULT
 ALL_EXT = J.EXT_DEFAULT
 
 
 def tmp():
-    base = os.environ.get("P0_TEST_TMP") or ("D:/claude/tmp/p0b_tests" if os.name == "nt" else None)
+    base = os.environ.get("P0_TEST_TMP")
     if base:
         os.makedirs(base, exist_ok=True)
     return tempfile.mkdtemp(dir=base)

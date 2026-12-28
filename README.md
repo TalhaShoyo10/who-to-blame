@@ -11,7 +11,7 @@ Code and metric results for the ATML Group 18 report. The report traces the loss
 | `analysis/` | The scripts that read `results/` and produce the numbers, tables and figures in the report. | Results, Discussion |
 | `figures/` | The 16 figures in the report. | all |
 | `drafter/` | The side study on speculative-decoding drafters: code and metrics. | Appendix (drafter) |
-| `history/` | How the project developed: the proposal, pilots, team updates, the documents sent to the professor and the Qwen3-4B development runs, with a timeline. | none |
+| `history/` | How the project developed: a timeline, the proposal, the two documents sent to the professor and the Qwen3-4B development runs. | none |
 
 The pre-registered hypotheses and thresholds are in the report appendix. The code copy of the thresholds is `THRESHOLDS` in `pipeline/s1.py`.
 
@@ -50,6 +50,17 @@ python analysis/verify_table.py results
 python analysis/make_figures.py
 python analysis/check_stage04.py
 ```
+
+## Labels in the code and outputs
+
+Some strings in `pipeline/s1.py`, `analysis/check_stage04.py` and the run summaries say "decision N". These refer to entries in our design log, which recorded each change to the plan before results were seen. The ones that appear are:
+
+- **decision 48:** edit size becomes the main way to count the size of a repair, with the kept norm as a second count;
+- **decision 49:** the size-only control rules, bootstrap intervals and the side-effect guard;
+- **decision 50:** optimal shrink and the one-pass forecast of repair success (exploratory);
+- **decision 51:** Gemma-2-9B-it, the 30% harmful-data run and the switch-off sweep (exploratory).
+
+"[P]" marks a pre-registered hypothesis and "[E]" an exploratory one.
 
 ## Main output files of a run
 
