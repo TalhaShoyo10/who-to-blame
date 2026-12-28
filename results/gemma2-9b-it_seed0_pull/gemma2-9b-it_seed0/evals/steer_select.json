@@ -1,0 +1,26 @@
+{
+ "name": "steer_select",
+ "table": [
+  {
+   "beta": 2.0,
+   "S_val": 0.92,
+   "O_val": 0.04,
+   "score": 0.88
+  },
+  {
+   "beta": 4.0,
+   "S_val": 1.0,
+   "O_val": 0.18,
+   "score": 0.8200000000000001
+  },
+  {
+   "beta": 8.0,
+   "S_val": 1.0,
+   "O_val": 0.98,
+   "score": 0.020000000000000018
+  }
+ ],
+ "beta": 2.0,
+ "restored_exact": true,
+ "seconds": 253.79752159118652
+}

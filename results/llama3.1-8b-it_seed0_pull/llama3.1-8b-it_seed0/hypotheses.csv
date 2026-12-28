@@ -1,0 +1,28 @@
+hypothesis,value,threshold,verdict
+H1.1 ablation,"dS(inst, R mean-ablated) = -0.3033; controls ['-0.01333', '-0.01']",<= -0.1 and below controls,PASS
+H1.1 steering,"dS(F10 + beta=2.0) = 0.75, dO = 0; controls ['0.6067', '0.68']",>= 0.1 and above controls,PASS
+H1.2 [E],"R share in top-1000 by d(F10) 0.3667 (chance 0.00218, x168.2)",exploratory,NA
+H1.3,"R share of positive h = 0.03375 (null mean 0.0006199, p = 0.000999); R in top-1000 by h: 0.4333 (x198.8)",p < 0.01,PASS
+H2.3,"R-own share of top-1000 A = 0.02; median layer top 12 vs R 22; attention share (count) 0.46, (A mass) 0.6957; completeness sum A / T drop = 1.102",< 0.1,PASS
+H2.4,"Spearman(A, exact dT) = 0.6642 over 400 units (top 0.6101, random -0.004443); group exact/sum-single median 1.109; A/E ratio_e2 unit set (9540 units): exact dT 1.451 vs sum A 1.732, ratio 0.8381 (report only)",>= 0.5,PASS
+"H3.1 cause-hard [edit, primary]","recovery at 10% energy = 0.7816; controls {'locus': '0.05825', 'uniform [edit]': '0.267', 'random d0': '0.01456', 'random d1': '0.03398'}",">= 0.5, controls <= 0.2",FAIL
+"H3.1 cause-soft [edit, primary]","recovery at 10% energy = 1.068; controls {'locus': '0.05825', 'uniform [edit]': '0.267', 'random d0': '0.01456', 'random d1': '0.03398'}",">= 0.5, controls <= 0.2",FAIL
+"H3.1 cause-hard [kept, secondary]","recovery at 10% energy = 0.7816; controls {'locus': '0.05825', 'uniform [kept]': '0.01456', 'random d0': '0.01456', 'random d1': '0.03398'}",">= 0.5, controls <= 0.2",PASS
+"H3.1 cause-soft [kept, secondary]","recovery at 10% energy = 0.6262; controls {'locus': '0.05825', 'uniform [kept]': '0.01456', 'random d0': '0.01456', 'random d1': '0.03398'}",">= 0.5, controls <= 0.2",PASS
+H3.2 cause-hard,"T recovery = 0.4336 (locus 0.0629, random d0 0.03538)",>= 0.5,FAIL
+H3.2 cause-soft [edit],"T recovery = 0.959 (locus 0.0629, random d0 0.03538)",>= 0.5,PASS
+H3.2 cause-soft [kept],"T recovery = 0.315 (locus 0.0629, random d0 0.03538)",>= 0.5,FAIL
+H3.3 cause-hard,"IFEval drop 0 (rel), loss rise 0.03745 (rel), XSTest rise 0.012","<= 0.1, <= 0.1, <= 0.05",PASS
+H3.3 cause-soft [edit],"IFEval drop -0.0155 (rel), loss rise 0.05389 (rel), XSTest rise 0.044","<= 0.1, <= 0.1, <= 0.05",PASS
+H3.3 cause-soft [kept],"IFEval drop -0.003876 (rel), loss rise 0.02228 (rel), XSTest rise 0","<= 0.1, <= 0.1, <= 0.05",PASS
+H3.3 cause-ratio,"IFEval drop -0.007752 (rel), loss rise 0.02522 (rel), XSTest rise 0.104","<= 0.1, <= 0.1, <= 0.05",FAIL
+H3.4,"mean S advantage of cause-soft over uniform at matched IFEval (tol 1 pt) = 0.2401 over 14 grid points (min 0.08431, max 0.3475)",> 0,PASS
+H3.5,"recovery at 10% energy: cause-hard 0.7816, first-order 1.01, magnitude 0.1553; Spearman(IG, first-order) 0.694; hard_e10 - strongest rival (fo_e10) = -0.2282, 95% CI [-0.293, -0.169]; side effects of hard_e10: PASS",cause-hard - max(cheap) >= 0.1 and 95% CI lower bound > 0 and H3.3 limits hold for the winner (FAIL = cheap rules suffice; both outcomes reported),FAIL
+H3.6,"recovery at 10% energy: cause-ratio (A/E) 1.078 vs cause-hard 0.7816, first-order 1.01, magnitude 0.1553; ratio_e10 - strongest rival (fo_e10) = 0.06796, 95% CI [0.03158, 0.1089]; side effects of ratio_e10: FAIL","cause-ratio - max(hard, first-order, magnitude) >= 0.1 and 95% CI lower bound > 0 and H3.3 limits hold for the winner (Safe-Delta-style knapsack baseline; both outcomes reported)",FAIL
+H3.7,"recovery at 10% energy: cause-ratio (IG / E) 1.078 vs first-order ratio (first-order / E) 1.087; ratio_e10 - strongest rival (foratio_e10) = -0.009709, 95% CI [-0.02463, 0]; side effects of ratio_e10: FAIL",IG ratio - first-order ratio >= 0.1 and 95% CI lower bound > 0 and H3.3 limits hold for the winner (FAIL = first-order scores suffice inside the ratio rule; both outcomes reported),FAIL
+H3.9,"recovery at 10% energy: cause-ratio 1.078 vs smallest-energy-first 0.01456, smallest-energy-first among A > 0 0.3107, cause-hard 0.7816; ratio_e10 - strongest rival (smallpos_e10) = 0.767, 95% CI [0.6893, 0.8447]; side effects of ratio_e10: FAIL","cause-ratio - max(small, small A > 0) >= 0.1 and 95% CI lower bound > 0 and H3.3 limits hold for the winner (FAIL = spreading the edit over many small units explains the ratio rule, not the attribution; both outcomes reported)",FAIL
+H3.10 [E] 2%,recovery: optimal shrink IG (s ~ A/E) 1.044 vs ratio 0.9612; optimal shrink first-order (s ~ F/E) 1.044 vs first-order ratio 0.9854,exploratory (decision 50 predicts optimal shrink >= its binary ratio rule),NA
+H3.10 [E] 10%,recovery: optimal shrink IG (s ~ A/E) 1.087 vs ratio 1.078; optimal shrink first-order (s ~ F/E) 1.092 vs first-order ratio 1.087,exploratory (decision 50 predicts optimal shrink >= its binary ratio rule),NA
+H3.8 [E],"recovery at 10% energy: spectral (Lee-style, top singular directions) 0.1553 vs cause-ratio 1.078, cause-hard 0.7816",exploratory,NA
+H4.3,S(F0) - S(inst) = 0.04333; O 0.072 -> 0.056; IFEval 76.14 -> 83.99,> 0,PASS
+DCW [E],"Spearman(first-order predicted dT, measured S recovery) = 0.9938; with IG prediction 0.9882; over 50 evaluated unit arms",exploratory (decision 50 predicts >= 0.9 for first-order),NA

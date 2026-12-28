@@ -1,0 +1,15 @@
+{
+ "n_core_expected": 123,
+ "n_core_present": 123,
+ "missing_core": [],
+ "n_ext_expected": 76,
+ "n_ext_present": 12,
+ "bad": [],
+ "temp_mismatch": [],
+ "weight_files_in_out": [],
+ "drafters_deleted": true,
+ "stopped_by_budget": true,
+ "aborted": false,
+ "core_complete": true,
+ "all_ok": true
+}

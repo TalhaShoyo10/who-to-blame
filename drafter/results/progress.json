@@ -1,0 +1,17 @@
+{
+ "stage": "grid_done",
+ "budget_s": 20700.0,
+ "planned_core": 123,
+ "planned_ext": 76,
+ "done": 133,
+ "failed": 0,
+ "skipped": 1,
+ "last": "f0_s1 lossy_sd_epsilon0.9_L0_t0_r1",
+ "tier": "E",
+ "stopped_by_budget": true,
+ "stop_reason": "next job f10_s1 lossy_sd_epsilon0.9_L0_t0_r1 needs 779 s, 697 s left",
+ "aborted": false,
+ "pending_judge": 0,
+ "updated": "2026-12-28T04:35:43Z",
+ "elapsed_s": 20308.82727432251
+}
