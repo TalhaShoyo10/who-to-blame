@@ -85,6 +85,6 @@ Some strings in `pipeline/s1.py`, `analysis/check_stage04.py` and the run summar
 
 Group 18, CS-6304 Advanced Topics in Machine Learning (LUMS)
 
-- Talha Masood
-- Muhammad Mujtaba
 - Laeeba Hafeez Malik
+- Muhammad Mujtaba
+- Talha Masood
