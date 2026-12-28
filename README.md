@@ -10,7 +10,8 @@ Code and metric results for the ATML Group 18 report. The report traces the loss
 | `results/` | Metric outputs of every run in the report: Qwen3-8B seeds 0 and 1, Llama-3.1-8B-Instruct seeds 0 and 1, Gemma-2-9B-it seed 0, Qwen3-8B with 30% harmful data, and the switch-off sweeps on Qwen and Llama. | Results |
 | `analysis/` | The scripts that read `results/` and produce the numbers, tables and figures in the report. | Results, Discussion |
 | `figures/` | The 16 figures in the report. | all |
-| `drafter/` | The side study on speculative-decoding drafters: code, its pre-registration and its metrics. | Appendix (drafter) |
+| `drafter/` | The side study on speculative-decoding drafters: code and metrics. | Appendix (drafter) |
+| `history/` | How the project developed: the proposal, pilots, team updates, the documents sent to the professor and the Qwen3-4B development runs, with a timeline. | none |
 
 The pre-registered hypotheses and thresholds are in the report appendix. The code copy of the thresholds is `THRESHOLDS` in `pipeline/s1.py`.
 
@@ -67,4 +68,4 @@ python analysis/check_stage04.py
 
 ## Drafter side study
 
-`drafter/code/` trains Qwen3-0.6B drafters (F0 and F10, two seeds) and evaluates the Qwen3-8B system under lossy verifiers. It uses the verifiers of Secure Speculative Decoding (https://github.com/YichiCS/Secure-Speculative-Decoding), which `run_p0.sh` clones and `patch_ssd.py` adjusts. `drafter/PREREGISTRATION.md` is the frozen pre-registration. `drafter/results/summary.md` holds the result, and `drafter/make_fig_p0b.py` draws figure 16.
+`drafter/code/` trains Qwen3-0.6B drafters (F0 and F10, two seeds) and evaluates the Qwen3-8B system under lossy verifiers. It uses the verifiers of Secure Speculative Decoding (https://github.com/YichiCS/Secure-Speculative-Decoding), which `run_p0.sh` clones and `patch_ssd.py` adjusts. The pre-registered test is described in the report appendix. `drafter/results/summary.md` holds the result, and `drafter/make_fig_p0b.py` draws figure 16.
